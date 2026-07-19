@@ -1,0 +1,63 @@
+[
+  {
+    "name": "positive_product_review",
+    "description": "Clear positive sentiment with a person and organization entity.",
+    "text": "I absolutely love my new iPhone! Tim Cook and the team at Apple really outdid themselves this time. The camera is stunning and battery life is fantastic."
+  },
+  {
+    "name": "negative_product_review",
+    "description": "Clear negative sentiment with a product entity.",
+    "text": "This Tesla Model 3 has been nothing but trouble. The paint started chipping after a month and customer service in Fremont was unhelpful and slow."
+  },
+  {
+    "name": "neutral_statement",
+    "description": "Neutral, factual statement with no strong sentiment.",
+    "text": "The meeting is scheduled for 3pm on Thursday in the downtown Chicago office."
+  },
+  {
+    "name": "negation_edge_case",
+    "description": "Tests context awareness of negation (FR-2).",
+    "text": "The food was not bad at all, honestly it was pretty great once you got past the slow service."
+  },
+  {
+    "name": "multi_entity_text",
+    "description": "Multiple entity types in one passage (person, org, location, product).",
+    "text": "Maria Garcia flew from Paris to Cupertino last week to meet with Microsoft executives about a new partnership involving the Surface Pro."
+  },
+  {
+    "name": "very_short_text",
+    "description": "Edge case: below or near the 10-character minimum.",
+    "text": "Not good."
+  },
+  {
+    "name": "special_characters_and_emoji",
+    "description": "Edge case: emojis and special characters (FR-1).",
+    "text": "OMG this is amazing!! 😍🔥 10/10 would recommend #bestpurchase @Apple"
+  },
+  {
+    "name": "long_text_for_summarization",
+    "description": "Over 200 words to trigger the conditional summarization logic (FR-5).",
+    "text": "Online marketplaces today are flooded with customer feedback, and one online marketplace in particular has been struggling to keep up with the sheer volume of incoming product reviews. Every day, more than one hundred thousand new reviews arrive across thousands of product listings, ranging from electronics to home goods to apparel. The customer support team, led by Mike, has tried assigning a rotating group of analysts to manually read through as many reviews as possible, but even with twenty people working full time, they can only realistically get through a small fraction of the total volume each week. This has created a serious blind spot for the business. Products with emerging defects or shipping problems can go unnoticed for days, sometimes weeks, before enough complaints accumulate to trigger a manual investigation. By that point, thousands of customers may have already received a faulty product. Meanwhile, genuinely excellent products with glowing reviews are not being surfaced to the marketing team, who could otherwise use that language directly in advertising campaigns. Sarah, the product manager overseeing the catalog, has repeatedly asked for a faster way to identify which products are trending negatively so that her team can intervene before a small issue becomes a large one. The company is now exploring an automated text analysis pipeline that can process reviews in near real time, flag likely product issues within hours instead of weeks, and surface the specific themes driving customer sentiment, whether that is shipping delays, product durability, or customer service quality.",
+    "expected": "Should return a non-null summary roughly 20-30% of the original length."
+  },
+  {
+    "name": "toxic_language_sample",
+    "description": "Bonus: tests toxicity detection. Intentionally mild — used only to verify the classifier flags negative/abusive tone, not for real moderation.",
+    "text": "You are an idiot and everything you do is garbage, nobody wants your opinion here."
+  },
+  {
+    "name": "non_english_text",
+    "description": "Bonus: tests language detection warning for non-English input.",
+    "text": "Este producto es increible, me encanta muchisimo y lo recomendaria a todos mis amigos."
+  },
+  {
+    "name": "invalid_empty_text",
+    "description": "Error case: empty string should return TEXT_TOO_SHORT.",
+    "text": ""
+  },
+  {
+    "name": "invalid_too_long_text",
+    "description": "Error case: text over 5000 characters should return TEXT_TOO_LONG.",
+    "text": "This sentence is repeated many times to exceed the maximum length. "
+  }
+]
